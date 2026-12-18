@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карта менеджмента</title>
+<meta name="claude:search" content="Интерактивная карта знаний по управлению продуктом и проектом: идея, discovery, delivery, результат. Три вида: тёмный граф со слоями и связями, план с дорожками и блоками-стрелками, документы с боковым списком по этапам. Клик по теме открывает карточку с сутью, примерами, вопросом для собеседования, чек-листом с прогрессом и ссылкой на документ темы.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Onest:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="g top">
+<div class="bar">
+  <h1>Карта менеджмента</h1>
+  <div class="vsw" role="group" aria-label="Вид карты"><button type="button" data-view="graph">Граф</button><button type="button" data-view="lanes">Дорожки</button><button type="button" data-view="docs">Документы</button></div>
+  <div class="chips" id="chips"></div>
+  <span class="sp"></span>
+  <button class="tgl" id="tm" type="button" aria-pressed="false">ПМ</button>
+  <div class="prog" aria-live="polite"><i><b id="pbar"></b></i><span id="ptxt"></span></div>
+  <div class="zoom">
+    <button type="button" id="zout" aria-label="Отдалить">−</button>
+    <button type="button" id="zin" aria-label="Приблизить">+</button>
+    <button type="button" id="zfit">весь граф</button>
+  </div>
+</div>
+</div>
+<div class="view g" id="v-graph">
+<div class="main">
+  <div class="vp" id="vp"><div class="world" id="world"></div></div>
+  <aside class="panel" id="panel"></aside>
+</div>
+</div>
+<div class="view l" id="v-lanes" hidden>
+<div class="wrap">
+  <div class="cols">
+    <div class="scroll"><div class="plan" id="plan"></div></div>
+    <aside class="panel" id="l-panel"></aside>
+  </div>
+</div>
+</div>
+<div class="view g" id="v-docs" hidden>
+<div class="d-main">
+  <nav class="d-side" id="d-side" aria-label="Документы"></nav>
+  <main class="d-body" id="d-body"></main>
+</div>
+</div>
+<script src="data/tree.js"></script>
+<script src="data/docs.js"></script>
+<script src="js/store.js"></script>
+<script src="js/graph.js"></script>
+<script src="js/lanes.js"></script>
+<script src="js/md.js"></script>
+<script src="js/docs.js"></script>
+<script src="js/views.js"></script>
+</body>
+</html>
