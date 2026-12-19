@@ -135,7 +135,7 @@
     return '<aside class="q-source">' +
       (withAnswer ? '<strong>' + esc(q.answer) + '</strong>' : '') +
       '<blockquote>' + esc(q.excerpt) + '</blockquote>' +
-      '<footer><a href="#docs-' + esc(q.doc) + '">Открыть документ «' + esc(title) + '» →</a>' +
+      '<footer><a href="#docs-' + esc(q.doc) + '" target="_blank" rel="noopener" title="Открыть в новой вкладке">Открыть документ «' + esc(title) + '» ↗</a>' +
       button('close-source', 'Закрыть', 'q-link') + '</footer></aside>';
   }
 
