@@ -105,20 +105,26 @@
     world.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
   }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function topInset(width) {
+    // На узком холсте первый ряд должен начинаться ниже кнопок масштаба.
+    if (width >= 620) return 0;
+    var controls = document.querySelector('.canvas .zoom');
+    return controls.offsetTop + controls.offsetHeight;
+  }
   function fit(anim) {
-    var r = vp.getBoundingClientRect();
-    s = clamp(Math.min(r.width / W, r.height / H), 0.3, 1);
-    tx = (r.width - W * s) / 2; ty = Math.max(0, (r.height - H * s) / 2);
+    var r = vp.getBoundingClientRect(), inset = topInset(r.width);
+    s = clamp(Math.min(r.width / W, (r.height - inset) / H), 0.1, 1);
+    tx = (r.width - W * s) / 2; ty = inset + Math.max(0, (r.height - inset - H * s) / 2);
     apply(anim);
   }
   function start() {
     var r = vp.getBoundingClientRect();
     s = clamp(r.width / W, 0.62, 1);
-    tx = Math.max(0, (r.width - W * s) / 2); ty = 0;
+    tx = Math.max(0, (r.width - W * s) / 2); ty = topInset(r.width);
     apply(false);
   }
   function zoomAt(cx, cy, f) {
-    var ns = clamp(s * f, 0.3, 1.8);
+    var ns = clamp(s * f, Math.min(s, 0.3), 1.8);
     tx = cx - (cx - tx) * ns / s; ty = cy - (cy - ty) * ns / s; s = ns; apply(false);
   }
   function centerOn(x, y) {
